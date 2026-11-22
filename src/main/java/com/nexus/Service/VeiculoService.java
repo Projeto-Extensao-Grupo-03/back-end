@@ -69,4 +69,15 @@ public class VeiculoService {
         veiculo.setId(id);
         return veiculoRepository.save(veiculo);
     }
+
+    public Veiculo AtualizarKm(Integer id, Integer km){
+        Optional<Veiculo> veiculo = veiculoRepository.findById(id);
+        if(veiculo.isEmpty()){
+            throw new VeiculoNaoEncontrado("Veículo não encontrado!");
+        }
+        Veiculo veiculoCadastro = veiculo.get();
+        veiculoCadastro.setKm(km);
+        veiculoRepository.save(veiculoCadastro);
+        return veiculoCadastro;
+    }
 }
