@@ -32,13 +32,15 @@ public class MecanicoRequest {
     String email;
 
     @NotNull
-    Long numeroTelefone;
+    @NotBlank
+    @Pattern(regexp = "\\d{10,11}")
+    String numeroTelefone;
 
     public MecanicoRequest() {
     }
 
 
-    public MecanicoRequest(String nome, Integer ativo, String cpf, LocalDate dataNascimento, String email, Long numeroTelefone) {
+    public MecanicoRequest(String nome, Integer ativo, String cpf, LocalDate dataNascimento, String email, String numeroTelefone) {
         this.nome = nome;
         this.ativo = ativo;
         this.cpf = cpf;
@@ -87,11 +89,11 @@ public class MecanicoRequest {
         this.email = email;
     }
 
-    public Long getNumeroTelefone() {
+    public String getNumeroTelefone() {
         return numeroTelefone;
     }
 
-    public void setNumeroTelefone(Long numeroTelefone) {
+    public void setNumeroTelefone(String numeroTelefone) {
         this.numeroTelefone = numeroTelefone;
     }
 }

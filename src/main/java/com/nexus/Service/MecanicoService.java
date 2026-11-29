@@ -29,6 +29,10 @@ public class MecanicoService {
 
     public Mecanico buscarPorId(Integer id) {
         Optional<Mecanico> mecanico = mecanicoRepository.findById(id);
+
+        if(id == null){
+            throw  new NullPointerException("Id inválido");
+        }
         if (mecanico.isEmpty()) {
             throw new MecanicoNaoExiste("Mecanico não encontrado");
         }
@@ -38,6 +42,9 @@ public class MecanicoService {
 
     public Mecanico buscarPorCodigo(String codigo) {
         Optional<Mecanico> mecanico = mecanicoRepository.findByCodigo(codigo);
+        if(codigo == null){
+            throw  new NullPointerException("Código do funcionário inválido");
+        }
         if (mecanico.isEmpty()) {
             throw new MecanicoNaoExiste("Mecanico não encontrado");
         }
