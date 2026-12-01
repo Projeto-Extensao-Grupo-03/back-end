@@ -8,7 +8,9 @@ import com.nexus.Entity.ItemOrcamento;
 import com.nexus.Entity.Orcamento;
 import com.nexus.Mapper.ItemOrcamentoMapper;
 import com.nexus.Mapper.OrcamentoMapper;
+import com.nexus.Service.OrcamentoImagemService;
 import com.nexus.Service.OrcamentoService;
+import com.nexus.Service.WhatsAppService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -17,15 +19,24 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/orcamentos")
 @Tag(name = "Orçamentos", description = "Endpoints para criação, aprovação e gerenciamento de orçamentos e seus itens vinculados.")
 public class OrcamentoController {
     private final OrcamentoService orcamentoService;
+    private final OrcamentoImagemService imagemService;
+    private final WhatsAppService whatsAppService;
 
-    public OrcamentoController(OrcamentoService orcamentoService) {
+    public OrcamentoController(
+            OrcamentoService orcamentoService,
+            OrcamentoImagemService imagemService,
+            WhatsAppService whatsAppService
+    ) {
         this.orcamentoService = orcamentoService;
+        this.imagemService = imagemService;
+        this.whatsAppService = whatsAppService;
     }
 
     @Operation(
@@ -105,4 +116,47 @@ public class OrcamentoController {
 
         return ResponseEntity.ok(OrcamentoMapper.toResponse(orcamento, itens));
     }
+
+
+
+
+    // DAQUI PARA BAIXO É COISA DO ENVIO POR WHATSAPP
+
+
+
+
+
+    @Operation(
+            summary = "Gera imagem JPEG do orçamento",
+            description = "Gera uma imagem JPEG contendo os dados do orçamento, cliente, veículo e itens."
+    )
+    @GetMapping(value = "/{id}/imagem", produces = "image/jpeg")
+    public ResponseEntity<byte[]> gerarImagem(@PathVariable Integer id) {
+
+        byte[] imagem = imagemService.gerarImagem(id);
+
+        return ResponseEntity.ok()
+                .contentType(org.springframework.http.MediaType.IMAGE_JPEG)
+                .header(
+                        org.springframework.http.HttpHeaders.CONTENT_DISPOSITION,
+                        "attachment; filename=orcamento-" + id + ".jpg"
+                )
+                .body(imagem);
+    }
+
+    @Operation(
+            summary = "Envia orçamento pelo WhatsApp",
+            description = "Gera a imagem JPEG do orçamento e envia ao telefone cadastrado do cliente pela API oficial do WhatsApp."
+    )
+    @PostMapping("/{id}/enviar-whatsapp")
+    public ResponseEntity<Map<String, Object>> enviarWhatsApp(
+            @PathVariable Integer id
+    ) {
+
+        Map<String, Object> resposta =
+                whatsAppService.enviarOrcamento(id);
+
+        return ResponseEntity.ok(resposta);
+    }
+
 }
