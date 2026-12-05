@@ -1,0 +1,171 @@
+:root {
+    --fundo-branco: #FFFFFF;
+    --preto-carvao: #1E1E1E;
+    --cinza-ardosia: #4B5563;
+    --vermelho-destaque: #E30713;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--fundo-branco);
+    color: var(--preto-carvao);
+    margin: 0;
+    padding: 24px 32px;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--preto-carvao);
+    margin: 16px 0 20px;
+    padding-left: 14px;
+    border-left: 4px solid var(--vermelho-destaque);
+}
+
+a {
+    color: var(--preto-carvao);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--vermelho-destaque);
+    text-decoration: underline;
+}
+
+.breadcrumb {
+    background-color: #F3F4F6;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: var(--cinza-ardosia);
+    border-bottom: 2px solid var(--vermelho-destaque);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.breadcrumb a {
+    color: var(--preto-carvao);
+}
+
+.breadcrumb a:hover {
+    color: var(--vermelho-destaque);
+}
+
+table.coverage {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--fundo-branco);
+    border: 1px solid #D1D5DB;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(30, 30, 30, 0.08);
+    font-size: 0.9rem;
+}
+
+table.coverage thead td {
+    background-color: var(--preto-carvao);
+    color: #FFFFFF;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    padding: 12px 14px;
+    border-bottom: 3px solid var(--vermelho-destaque);
+}
+
+table.coverage tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #E5E7EB;
+    color: var(--preto-carvao);
+}
+
+table.coverage tbody tr:hover {
+    background-color: rgba(227, 7, 19, 0.06);
+}
+
+table.coverage tfoot td {
+    background-color: var(--cinza-ardosia);
+    font-weight: 700;
+    color: #FFFFFF;
+    padding: 12px 14px;
+    border-top: 2px solid var(--vermelho-destaque);
+}
+
+td.ctr1, td.ctr2 {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--cinza-ardosia);
+}
+
+table.coverage tfoot td.ctr1,
+table.coverage tfoot td.ctr2 {
+    color: #FFFFFF;
+}
+
+td.bar {
+    white-space: nowrap;
+}
+
+/* Visualização do código-fonte linha a linha */
+pre.source {
+    background-color: #F9FAFB;
+    border: 1px solid #D1D5DB;
+    border-top: 3px solid var(--vermelho-destaque);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    font-size: 0.85rem;
+    color: var(--preto-carvao);
+}
+
+span.fc { background-color: #DCFCE7; }                    /* Linha coberta */
+span.nc { background-color: rgba(227, 7, 19, 0.18); }     /* Linha não coberta (#E30713) */
+span.pc { background-color: #FEF9C3; }                    /* Branch parcial */
+
+.footer {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: var(--cinza-ardosia);
+    text-align: right;
+}
+
+.footer a {
+    color: var(--vermelho-destaque);
+}
+/* Barras de cobertura flat na paleta do projeto */
+td.bar {
+    white-space: nowrap;
+    font-size: 0;
+}
+
+td.bar img {
+    height: 10px;
+    vertical-align: middle;
+    object-fit: none;
+    object-position: -9999px 0;
+}
+
+/* Parte não coberta (vermelho #E30713 da sua paleta) */
+td.bar img[src*="redbar.gif"] {
+    background-color: #E30713;
+}
+
+/* Parte coberta (verde flat; se quiser 100% na paleta, troque para #1E1E1E ou #4B5563) */
+td.bar img[src*="greenbar.gif"] {
+    background-color: #16A34A;
+}
+
+td.bar img:first-child {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+td.bar img:last-child {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
