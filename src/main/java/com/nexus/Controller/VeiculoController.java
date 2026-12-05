@@ -66,4 +66,15 @@ public class VeiculoController {
         Veiculo veiculo = veiculoService.atualizar(VeiculoMapper.toEntity(veiculoRequest), id, veiculoRequest.getClienteId());
         return ResponseEntity.status(200).body(VeiculoMapper.toResponse(veiculo));
     }
+
+    @Operation(
+            summary = "Atualiza o Km do veículo",
+            description = "Busca o veículo pelo ID e atualiza o KM com base no valor do novo KM do veículo"
+    )
+    @PatchMapping("/{id}")
+    public ResponseEntity<VeiculoResponse> atualizarKm(@PathVariable Integer id, @RequestParam(name = "Km", required = false) Integer km){
+        Veiculo veiculo = veiculoService.AtualizarKm(id, km);
+        VeiculoResponse response = VeiculoMapper.toResponse(veiculo);
+        return ResponseEntity.status(200).body(response);
+    }
 }

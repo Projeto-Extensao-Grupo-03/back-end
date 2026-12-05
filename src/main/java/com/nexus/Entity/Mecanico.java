@@ -41,14 +41,14 @@ public class Mecanico {
     String email;
 
     @NotNull
-    Long numeroTelefone;
+    String numeroTelefone;
 
 
 
     public Mecanico() {
     }
 
-    public Mecanico(Integer id, String codigo, String nome, Integer ativo, String cpf, LocalDate dataNascimento, String email, Long numeroTelefone) {
+    public Mecanico(Integer id, String codigo, String nome, Integer ativo, String cpf, LocalDate dataNascimento, String email, String numeroTelefone) {
         this.id = id;
         this.codigo = codigo;
         this.nome = nome;
@@ -116,11 +116,11 @@ public class Mecanico {
         this.email = email;
     }
 
-    public Long getNumeroTelefone() {
+    public String getNumeroTelefone() {
         return numeroTelefone;
     }
 
-    public void setNumeroTelefone(Long numeroTelefone) {
+    public void setNumeroTelefone(String numeroTelefone) {
         this.numeroTelefone = numeroTelefone;
     }
 }
